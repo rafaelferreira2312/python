@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python: Guia Completo para Todos os Públicos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --python-blue: #3776AB;
+            --python-yellow: #FFD43B;
+            --python-dark: #2B5B84;
+            --python-light: #E8F4FD;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #666;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --error-color: #e74c3c;
+            --linkedin-blue: #0077b5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--python-dark), var(--python-blue));
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .signature {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-align: right;
+        }
+        
+        .signature p {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--linkedin-blue);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .linkedin-btn:hover {
+            background-color: #006097;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--python-dark);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--python-blue), var(--python-yellow));
+            margin: 10px auto;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card h3 {
+            color: var(--python-dark);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .pros, .cons {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .pros {
+            background-color: rgba(55, 118, 171, 0.1);
+            border-left: 4px solid var(--python-blue);
+        }
+        
+        .cons {
+            background-color: rgba(255, 0, 0, 0.05);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .pros h4, .cons h4 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .pros ul, .cons ul {
+            padding-left: 20px;
+        }
+        
+        .pros li, .cons li {
+            margin-bottom: 8px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--python-blue), var(--python-yellow));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--python-blue);
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -12px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -12px;
+        }
+        
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .command-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--python-blue);
+        }
+        
+        .command-card h4 {
+            color: var(--python-dark);
+            margin-bottom: 10px;
+        }
+        
+        .command-card code {
+            background-color: var(--light-gray);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            display: block;
+            margin: 5px 0;
+        }
+        
+        .error-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .error-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .error-item h4 {
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--python-blue);
+        }
+        
+        .faq-question {
+            color: var(--python-dark);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            display: none;
+            padding-top: 15px;
+            border-top: 1px solid var(--medium-gray);
+            margin-top: 10px;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--python-dark);
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .command-category {
+            margin-bottom: 30px;
+        }
+        
+        .command-category h3 {
+            color: var(--python-dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--python-light);
+        }
+        
+        .command-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .command-example {
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--python-blue);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .command-example code {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 4px;
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .python-highlight {
+            color: var(--python-blue);
+            font-weight: 600;
+        }
+        
+        footer {
+            background-color: var(--python-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-signature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-signature p {
+            margin: 0;
+        }
+        
+        .hashtags {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .hashtags span {
+            margin: 0 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .two-columns, .pros-cons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(odd)::after, 
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+            
+            .signature {
+                position: static;
+                text-align: center;
+                margin-top: 20px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="signature">
+                <p>Desenvolvido por:</p>
+                <a href="https://www.linkedin.com/in/rafael-ferreira-dev/" class="linkedin-btn" target="_blank">
+                    <i class="fab fa-linkedin"></i>
+                    Rafael Ferreira da Silva
+                </a>
+            </div>
+            <div class="logo">🐍</div>
+            <h1>Python: Linguagem de Programação</h1>
+            <p class="subtitle">Guia completo para desenvolvedores, empresas, CEOs, cientistas de dados e entusiastas de tecnologia. A linguagem #1 em popularidade e versatilidade.</p>
+        </div>
+    </header>
+    
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre o Python</h2>
+            <div class="card">
+                <p>Python é uma linguagem de programação de alto nível, interpretada, de script, imperativa, orientada a objetos, funcional, de tipagem dinâmica e forte. Conhecida por sua sintaxe clara e legível.</p>
+                <br>
+                <p><strong>Criador:</strong> Guido van Rossum em 1991</p>
+                <p><strong>Primeira versão:</strong> Python 0.9.0 em 1991</p>
+                <p><strong>Versão atual:</strong> Python 3.x (com melhorias contínuas)</p>
+                <p><strong>Filosofia:</strong> "Zen do Python" - legibilidade conta, explícito é melhor que implícito</p>
+                <br>
+                <p>Python foi concebida com foco na legibilidade do código e produtividade do programador. É usada por gigantes como Google, YouTube, Instagram, Netflix e NASA em projetos variados desde automação até inteligência artificial.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="pros-cons">
+        <div class="container">
+            <h2 class="section-title">Vantagens e Desvantagens</h2>
+            <div class="pros-cons">
+                <div class="pros">
+                    <h4>✅ Vantagens</h4>
+                    <ul>
+                        <li>Syntax simples e legível (fácil aprendizado)</li>
+                        <li>Multiparadigma (OO, funcional, procedural)</li>
+                        <li>Extensa biblioteca padrão (baterias incluídas)</li>
+                        <li>Grande comunidade e ecossistema</li>
+                        <li>Versátil (Web, Data Science, IA, Automação)</li>
+                        <li>Multiplataforma (Windows, Linux, macOS)</li>
+                        <li>Ideal para prototipagem rápida</li>
+                        <li>Amplamente usado em pesquisa científica</li>
+                    </ul>
+                </div>
+                <div class="cons">
+                    <h4>❌ Desvantagens</h4>
+                    <ul>
+                        <li>Performance inferior a linguagens compiladas</li>
+                        <li>Consumo de memória mais elevado</li>
+                        <li>Não é ideal para aplicações mobile nativas</li>
+                        <li>Global Interpreter Lock (GIL) limita threading</li>
+                        <li>Menos adequado para sistemas embarcados</li>
+                        <li>Tipagem dinâmica pode causar erros em runtime</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="usage">
+        <div class="container">
+            <h2 class="section-title">Onde Usar e Onde Evitar</h2>
+            <div class="two-columns">
+                <div class="card">
+                    <h3>✅ Projetos Ideais para Python</h3>
+                    <ul>
+                        <li>Ciência de Dados e Machine Learning</li>
+                        <li>Automação de processos e scripts</li>
+                        <li>Desenvolvimento Web (Django, Flask)</li>
+                        <li>Análise e visualização de dados</li>
+                        <li>Inteligência Artificial e Deep Learning</li>
+                        <li>Prototipação rápida de projetos</li>
+                        <li>Computação científica e pesquisa</li>
+                        <li>APIs e microsserviços</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>❌ Onde Evitar Python</h3>
+                    <ul>
+                        <li>Aplicações mobile nativas de alta performance</li>
+                        <li>Jogos AAA (alta performance gráfica)</li>
+                        <li>Sistemas operacionais e drivers</li>
+                        <li>Aplicações de tempo real crítico</li>
+                        <li>Software embarcado com recursos limitados</li>
+                        <li>Alta frequência trading (ultra baixa latência)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title">Linha do Tempo das Versões</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1991 - Python 0.9.0</h3>
+                        <p>Primeira versão pública com classes, herança, tratamento de exceções</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2000 - Python 2.0</h3>
+                        <p>Introdução do garbage collector e unicode support</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2008 - Python 3.0</h3>
+                        <p>Grande atualização que quebrou compatibilidade com Python 2</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2014 - Python 3.4</h3>
+                        <p>Introdução do asyncio para programação assíncrona</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2020 - Python 3.9</h3>
+                        <p>Novos operadores de união em dicionários e melhorias de performance</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2022 - Python 3.11</h3>
+                        <p>Melhorias significativas de performance (10-60% mais rápido)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="commands">
+        <div class="container">
+            <h2 class="section-title">Principais Comandos e Funções</h2>
+            
+            <div class="command-category">
+                <h3>🔄 Estruturas de Controle</h3>
+                <div class="command-list">
+                    <div class="command-card">
+                        <h4>Condicionais</h4>
+                        <code>if condição:</code>
+                        <code>elif condição:</code>
+                        <code>else:</code>
+                        <code>match case: (Python 3.10+)</code>
+                    </div>
+                    <div class="command-card">
+                        <h4>Loops</h4>
+                        <code>for item in iterável:</code>
+                        <code>while condição:</code>
+                        <code>break</code>
+                        <code>continue</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category">
+                <h3>📝 Manipulação de Dados</h3>
+                <div class="command-list">
+                    <div class="command-card">
+                        <h4>Strings</h4>
+                        <code>len(string)</code>
+                        <code>string.split()</code>
+                        <code>string.upper()</code>
+                        <code>f"Hello {name}"</code>
+                    </div>
+                    <div class="command-card">
+                        <h4>Listas</h4>
+                        <code>lista = []</code>
+                        <code>lista.append()</code>
+                        <code>lista.pop()</code>
+                        <code>lista comprehension</code>
+                    </div>
+                    <div class="command-card">
+                        <h4>Dicionários</h4>
+                        <code>dict = {}</code>
+                        <code>dict.get()</code>
+                        <code>dict.keys()</code>
+                        <code>dict.items()</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category">
+                <h3>⚙️ Funções e Classes</h3>
+                <div class="command-list">
+                    <div class="command-card">
+                        <h4>Funções</h4>
+                        <code>def nome_função():</code>
+                        <code>lambda x: x**2</code>
+                        <code>return valor</code>
+                        <div class="command-example">
+                            <p>Exemplo:</p>
+                            <code>def soma(a, b):<br>    return a + b</code>
+                        </div>
+                    </div>
+                    <div class="command-card">
+                        <h4>Classes</h4>
+                        <code>class MinhaClasse:</code>
+                        <code>def __init__(self):</code>
+                        <code>self.atributo</code>
+                        <code>@decorator</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category">
+                <h3>📊 Bibliotecas Populares</h3>
+                <div class="command-list">
+                    <div class="command-card">
+                        <h4>Data Science</h4>
+                        <code>import pandas as pd</code>
+                        <code>import numpy as np</code>
+                        <code>import matplotlib.pyplot</code>
+                        <code>from sklearn import ...</code>
+                    </div>
+                    <div class="command-card">
+                        <h4>Web Development</h4>
+                        <code>from flask import Flask</code>
+                        <code>from django.urls import path</code>
+                        <code>import requests</code>
+                        <code>import fastapi</code>
+                    </div>
+                    <div class="command-card">
+                        <h4>Automação</h4>
+                        <code>import os</code>
+                        <code>import sys</code>
+                        <code>import subprocess</code>
+                        <code>import argparse</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="command-category">
+                <h3>🔧 Funções Built-in</h3>
+                <div class="command-list">
+                    <div class="command-card">
+                        <h4>Conversão</h4>
+                        <code>int(), float(), str()</code>
+                        <code>list(), dict(), tuple()</code>
+                        <code>bool()</code>
+                        <code>type()</code>
+                    </div>
+                    <div class="command-card">
+                        <h4>Utilitários</h4>
+                        <code>print()</code>
+                        <code>input()</code>
+                        <code>range()</code>
+                        <code>enumerate()</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="errors">
+        <div class="container">
+            <h2 class="section-title">Erros Mais Comuns no Dia a Dia</h2>
+            <div class="error-list">
+                <div class="error-item">
+                    <h4>1. IndentationError: unexpected indent</h4>
+                    <p>Erro de indentação - Python é sensível a espaços e tabs. Use 4 espaços por convenção.</p>
+                </div>
+                <div class="error-item">
+                    <h4>2. SyntaxError: invalid syntax</h4>
+                    <p>Erro de sintaxe comum em esquecimento de dois pontos (:) ou parênteses.</p>
+                </div>
+                <div class="error-item">
+                    <h4>3. NameError: name 'x' is not defined</h4>
+                    <p>Variável sendo usada sem ter sido definida anteriormente.</p>
+                </div>
+                <div class="error-item">
+                    <h4>4. TypeError: unsupported operand type(s)</h4>
+                    <p>Operação entre tipos incompatíveis (ex: string + int).</p>
+                </div>
+                <div class="error-item">
+                    <h4>5. IndexError: list index out of range</h4>
+                    <p>Tentativa de acessar índice que não existe na lista.</p>
+                </div>
+                <div class="error-item">
+                    <h4>6. KeyError: 'key_name'</h4>
+                    <p>Tentativa de acessar chave que não existe no dicionário.</p>
+                </div>
+                <div class="error-item">
+                    <h4>7. ModuleNotFoundError: No module named 'x'</h4>
+                    <p>Módulo não instalado ou nome incorreto no import.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Tira-Dúvidas sobre Python</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Por que Python é tão popular?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Python combina vários fatores que explicam sua popularidade:</p>
+                        <ul>
+                            <li><strong>Syntax simples:</strong> Fácil de aprender e ler</li>
+                            <li><strong>Versatilidade:</strong> Usado em Web, Data Science, IA, Automação</li>
+                            <li><strong>Comunidade ativa:</strong> Muitas bibliotecas e suporte</li>
+                            <li><strong>Demanda de mercado:</strong> Alta empregabilidade</li>
+                            <li><strong>Produtividade:</strong> Desenvolvimento rápido</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Python 2 vs Python 3: qual usar?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Use Python 3!</strong> O Python 2 foi descontinuado em 2020. Todas as novas bibliotecas, frameworks e projetos devem usar Python 3. As principais diferenças incluem:</p>
+                        <ul>
+                            <li>Print como função em vez de statement</li>
+                            <li>Divisão de inteiros retorna float quando necessário</li>
+                            <li>Melhor suporte a Unicode</li>
+                            <li>Syntax para async/await</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Qual área do Python tem mais oportunidades?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>As áreas com maior demanda atualmente:</p>
+                        <ul>
+                            <li><strong>Data Science & Machine Learning:</strong> Pandas, NumPy, Scikit-learn</li>
+                            <li><strong>Backend Web:</strong> Django, Flask, FastAPI</li>
+                            <li><strong>Automação & DevOps:</strong> Scripts, CI/CD, infra as code</li>
+                            <li><strong>Inteligência Artificial:</strong> TensorFlow, PyTorch</li>
+                            <li><strong>Análise de Dados:</strong> Business Intelligence, ETL</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como melhorar performance em Python?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Estratégias para otimizar performance:</p>
+                        <ul>
+                            <li>Use list comprehensions em vez de loops</li>
+                            <li>Prefira bibliotecas como NumPy para cálculos numéricos</li>
+                            <li>Use generators para processamento de grandes dados</li>
+                            <li>Cache de funções com @lru_cache</li>
+                            <li>Multiprocessing para CPU-bound tasks</li>
+                            <li>Asyncio para I/O-bound tasks</li>
+                            <li>Considere PyPy ou Cython para código crítico</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Python é bom para iniciantes?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Excelente para iniciantes!</strong> Python é frequentemente recomendado como primeira linguagem porque:</p>
+                        <ul>
+                            <li>Syntax limpa e legível</li>
+                            <li>Curva de aprendizado suave</li>
+                            <li>Feedback imediato (interpretada)</li>
+                            <li>Comunidade acolhedora e muitos recursos</li>
+                            <li>Aplicações práticas desde o início</li>
+                            <li>Demanda no mercado de trabalho</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-signature">
+                    <p>Desenvolvido por Rafael Ferreira da Silva</p>
+                    <a href="https://www.linkedin.com/in/rafael-ferreira-dev/" class="linkedin-btn" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                        Conecte-se no LinkedIn
+                    </a>
+                </div>
+                <div>
+                    <p>Guia completo sobre Python para desenvolvedores, cientistas de dados, empresas, CEOs e entusiastas de tecnologia</p>
+                    <div class="hashtags">
+                        <span>#Python</span>
+                        <span>#Programação</span>
+                        <span>#DataScience</span>
+                        <span>#InteligênciaArtificial</span>
+                        <span>#MachineLearning</span>
+                        <span>#DesenvolvimentoWeb</span>
+                        <span>#Tecnologia</span>
+                        <span>#Devs</span>
+                        <span>#EngenhariaDeSoftware</span>
+                        <span>#Startups</span>
+                        <span>#CEO</span>
+                        <span>#EmpresasDeTecnologia</span>
+                        <span>#CarreiraEmTI</span>
+                        <span>#Desenvolvedor</span>
+                        <span>#LinguagemDeProgramação</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const answer = question.nextElementSibling;
+                const toggle = question.querySelector('.faq-toggle');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-toggle').textContent = '+';
+                    }
+                });
+                
+                // Toggle current FAQ
+                faqItem.classList.toggle('active');
+                toggle.textContent = faqItem.classList.contains('active') ? '−' : '+';
+            });
+        });
+    </script>
+</body>
+</html>
